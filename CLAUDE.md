@@ -65,7 +65,7 @@ Per pagina: meta + Open Graph + JSON-LD (Service / Person / Review / FAQPage). `
 
 ## Stand van zaken (29 september 2026)
 
-**Live (29 september 2026, commit `12b9a7d` op `main`):** de volledige Instagram-update, dus Angela's eigen beeld in de hele site, de filmische hero, het trouwboek en de feedbackrondes hieronder. Vercel-project `angela-ceremonies-v2`. Deze map is de bron van waarheid; de mappen in `~/Case studies/angela-ceremonies*` zijn alleen ontwerpstudies. DNS staat bij Wix (A `@` en `www` naar `76.76.21.21`, SPF `-all`, DMARC `p=reject`); Wix kan geen CAA en geen DNSSEC. `HANDOFF.md` is verouderd (stand juni), deze file is leidend.
+**Live (29 september 2026, commit `12b9a7d` op `main`):** de volledige Instagram-update, dus Angela's eigen beeld in de hele site, de filmische hero, het trouwboek en de feedbackrondes hieronder. Vercel-project `angela-ceremonies-v2`. Deze map is de bron van waarheid; de mappen in `~/HaagseBrandmerk/Studies/angela-ceremonies*` zijn alleen ontwerpstudies. DNS staat bij Wix (A `@` en `www` naar `76.76.21.21`, SPF `-all`, DMARC `p=reject`); Wix kan geen CAA en geen DNSSEC. `HANDOFF.md` is verouderd (stand juni), deze file is leidend.
 
 **Wat de Instagram-update bevat:**
 - Alle 37 beelden van @angela_ceremonies in de hoogste resolutie die Instagram levert staan in `../02 Beeld/instagram-2026-09-29/origineel` (met `instagram.json`: bijschriften, datums). Opgeknapt met `opknappen.py` (OpenCV EDSR-superresolutie, lichte CLAHE, zachte verscherping), naar de site gezet met `naar-site.py` in `src/assets/instagram/`.
@@ -90,7 +90,7 @@ Per pagina: meta + Open Graph + JSON-LD (Service / Person / Review / FAQPage). `
 
 **Livegangcheck 29 september 2026** (rapporten in `../06 Livegang/livegang-voor-2026-09-29.md` en `livegang-na-2026-09-29.md`). Gerepareerd: SEO-titels binnen 60 tekens, horizontale scroll op contact, tikvlakken 44px, menu met Escape en scrollslot, CMS-brug alleen in een iframe, cookiebalk niet meer over de heroknop, CSP afgedwongen. Nog open, wachtend op Ruud:
 1. Klantaccount: Ruud gaf akkoord om de site aan Angela's account (kamangre@hotmail.com) te hangen, maar het dashboard kan een site niet naar een andere klant verplaatsen. Eerst een werkwoord `verplaatsen` in HB-dashboard, of Ruud zet `sites.owner` zelf om.
-2. **Besluit Ruud 30 september 2026: migreren naar Next.js plus Payload**, zodat deze site op de standaard staat. Bewuste uitzondering op de regel in `website-bouwen` dat bestaande Astro-sites op Astro blijven. Dit gebeurt eerst, in een schone sessie; de andere open punten komen daarna. Uitgangspunt: `~/hb-starter`, ontwerp en content 1-op-1 behouden (het is een port, geen herontwerp), en na afloop een nieuwe `/pre-livegang`.
+2. **Besluit Ruud 30 september 2026: migreren naar Next.js plus Payload**, zodat deze site op de standaard staat. Bewuste uitzondering op de regel in `website-bouwen` dat bestaande Astro-sites op Astro blijven. Dit gebeurt eerst, in een schone sessie; de andere open punten komen daarna. Uitgangspunt: `~/HaagseBrandmerk/Producten/hb-starter`, ontwerp en content 1-op-1 behouden (het is een port, geen herontwerp), en na afloop een nieuwe `/pre-livegang`.
 3. Astro 7 en sharp 0.35 (npm audit critical en high): vervalt door de migratie.
 4. LCP homepage 4,1 s mobiel: voorstel staat in `../06 Livegang/livegang-na-2026-09-30.md` (video direct zichtbaar met eigen eerste frame als poster), bouwen in de Next.js-versie.
 5. Vercel Web Analytics staat uit; CAA en DNSSEC kunnen niet bij Wix; Search Console-sitemap niet ingezien.
