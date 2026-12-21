@@ -101,9 +101,9 @@ const ogURL = new URL(ogImage, Astro.site ?? Astro.url.origin).href;
       @media (max-width: 880px) { .wa-float { width: 50px; height: 50px; right: 1rem; bottom: 1rem; } }
     </style>
 
-    {/* Cookie-consent: Google Analytics laadt pas na akkoord, naast cookieloze Vercel Web Analytics */}
+    {/* Cookie-consent: Google Analytics en de sessieopname van insights.js starten pas na akkoord, naast cookieloze Vercel Web Analytics */}
     <div class="cookie" data-cookie hidden>
-      <p>Wij gebruiken cookieloze statistieken en, met jouw akkoord, Google Analytics om de site te verbeteren. <a href="/privacy">Privacyverklaring</a></p>
+      <p>Wij gebruiken cookieloze statistieken en, met jouw akkoord, onder andere Google Analytics om de site te verbeteren. <a href="/privacy">Privacyverklaring</a></p>
       <div class="cookie-actions">
         <button type="button" data-cookie-decline class="cookie-btn ghost">Alleen noodzakelijk</button>
         <button type="button" data-cookie-accept class="cookie-btn">Akkoord</button>
@@ -290,6 +290,9 @@ const ogURL = new URL(ogImage, Astro.site ?? Astro.url.origin).href;
           bar.hidden = true;
           document.documentElement.classList.remove('cookie-open');
           if (choice === 'accepted') loadGA();
+          // Alleen een nieuwe keuze telt: wie eerder akkoord gaf, deed dat voor Google Analytics.
+          try { localStorage.setItem('_hbi_opname', choice === 'accepted' ? '1' : '0'); } catch (e) {}
+          window.dispatchEvent(new Event('hb-opname'));
         };
         bar.querySelector('[data-cookie-accept]')?.addEventListener('click', () => decide('accepted'));
         bar.querySelector('[data-cookie-decline]')?.addEventListener('click', () => decide('declined'));
