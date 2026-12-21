@@ -61,7 +61,7 @@ De CMS-preview-brug staat in `Base.astro` (`cms-denhaag.vercel.app/preview-bridg
 
 ## SEO & analytics
 
-Per pagina: meta + Open Graph + JSON-LD (Service / Person / Review / FAQPage). `@astrojs/sitemap` genereert de sitemap; `robots.txt` en `llms.txt` staan in `public/`. Cookie-consent in `Base.astro` laadt Google Analytics pas ná akkoord, naast cookieloze Vercel Web Analytics.
+Per pagina: meta + Open Graph + JSON-LD (Service / Person / Review / FAQPage). `@astrojs/sitemap` genereert de sitemap; `robots.txt` en `llms.txt` staan in `public/`. Cookie-consent in `Base.astro` laadt Google Analytics pas ná akkoord en geeft dezelfde keuze door aan de sessieopname van `insights.js` (`_hbi_opname`, sinds 21 december 2026), naast cookieloze Vercel Web Analytics.
 
 ## Stand van zaken (29 september 2026)
 
